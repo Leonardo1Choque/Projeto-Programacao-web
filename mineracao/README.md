@@ -11,18 +11,20 @@ A evolução busca preservar os dados históricos, reduzir redundâncias, garant
 
 ## 2. Evolução do legado e requisitos
 
-A planilha `Planilha_Estruturada_UML_Completa(1).xlsx` é a referência de dados disponibilizada para esta revisão. Ela contém cinco abas de negócio. O diagnóstico abaixo descreve essa base fornecida; não foi disponibilizado o esquema DDL completo nem a aplicação legada anterior à evolução, portanto não se atribuem a eles características não verificadas.
+A base legada original é a planilha `31_mineracao (1).xlsx`, que reúne dados sintéticos de mineração entre janeiro de 2024 e dezembro de 2025. Segundo suas abas `documentacao` e `resumo_base`, foi elaborada para fins acadêmicos, com foco em análise operacional, BI e modelos preditivos. Não contém dados pessoais identificáveis. A planilha `Planilha_Estruturada_UML_Completa(1).xlsx`, por sua vez, é uma **base intermediária evoluída**, organizada para a carga do sistema web; não é o legado original.
 
-| Aspecto da base fornecida | Problema ou necessidade | Solução no projeto |
+O escopo escolhido para a aplicação é a gestão comercial de vendas de minérios. As abas originais `minas`, `clientes` e `logistica_vendas` constituem a origem principal do domínio. As outras seis abas operacionais não foram migradas: ficam fora do escopo atual, sem que isso implique sua exclusão ou inutilidade no legado. A planilha original não comprova a existência de uma aplicação anterior, DDL, constraints SQL ou regras de interface.
+
+| Aspecto do legado original | Problema ou necessidade para a aplicação comercial | Evolução implementada |
 | --- | --- | --- |
-| Identificadores textuais (CLI, PD, MIN, PDT, ITPD) | Preservar a identificação de origem sem depender de códigos manuais para novos cadastros | UUID gerado por JPA e `CODIGO_LEGADO` único nas cinco entidades |
-| Cliente contém `idPedido` e Pedido contém `idCliente` | Referência redundante e potencial inconsistência para clientes com diversos pedidos | Relacionamento canônico `Pedido.cliente` (N:1) |
-| ItemPedido não contém `idProduto` | Não há identificação direta do produto vendido | Associação obrigatória com Produto; inferência pelo mineral principal da Mina na carga |
-| Status textuais com diferenças de grafia | Inconsistência de valores e ausência de controle de transições na planilha | Enums persistidos como texto e `RegraStatusPedido` |
-| Preço de catálogo e preço do item | Necessidade de manter histórico após mudança de preço | Snapshot de preço, unidade e peso de referência em ItemPedido |
-| Peso em toneladas e preço por 100 g | Necessidade de conversão de unidades | Suporte a grama, quilograma, quilo e tonelada; cálculo centralizado |
-| Total da planilha não inclui frete | Divergência com a regra de total do sistema | Recalcular total com frete, mantendo os valores de origem nos JSONs |
-| Planilha sem entidade de usuário | Necessidade de controlar acesso na nova aplicação | Usuário, perfis, login/logout, BCrypt e autorização no servidor |
+| `logistica_vendas` reúne cliente, mina, mineral, peso, frete e situação em uma linha | Não há separação explícita entre cabeçalho da venda e itens | Entidades Pedido e ItemPedido, com relacionamentos JPA |
+| `id_mina`, `id_cliente` e `id_logistica` textuais | Criar identificadores técnicos para novos registros e manter rastreabilidade | UUID gerado por JPA; `CODIGO_LEGADO` guarda os códigos da planilha intermediária. A origem LOG ainda requer rastreabilidade explícita |
+| `mineral` é texto repetido nos registros logísticos | Falta catálogo independente para cadastrar preços e unidades | Entidade Produto e associação com ItemPedido |
+| `toneladas_transportadas` e `custo_frete`, sem preço unitário de venda ou total comercial na logística | Necessidade de calcular a venda e conservar valores históricos | Preço de catálogo, snapshot no item, conversão de unidades e cálculo do total com frete |
+| `status_entrega`: entregue, em trânsito, atrasado | Não representa todas as etapas comerciais nem estabelece transições na planilha | Enum Status com seis situações e `RegraStatusPedido` |
+| `data_referencia` e `atraso_dias` | Não distinguem data do pedido e data de entrega efetiva | Campos `LocalDateTime` na aplicação; datas da base intermediária não equivalem necessariamente a datas históricas reais |
+| Cliente identificado por código, segmento, porte, mercado, estado e país | Falta nome comercial para a interface de cadastro | Nome/razão social incluído na base intermediária com identificação sintética |
+| Ausência de contas e perfis na planilha | Necessidade de proteger operações e controlar permissões | Usuário, perfis, login/logout, BCrypt e autorização no servidor |
 
 ### 2.1 Requisitos funcionais
 
@@ -33,7 +35,7 @@ A planilha `Planilha_Estruturada_UML_Completa(1).xlsx` é a referência de dados
 - RF05 — Controlar o ciclo de vida dos pedidos, impedindo transições inválidas e alterações indevidas.
 - RF06 — Autenticar usuários e autorizar operações conforme o perfil de acesso.
 - RF07 — Administrar contas de usuário, incluindo ativação e desativação.
-- RF08 — Carregar a base disponibilizada em um banco vazio, preservando identificadores e associações.
+- RF08 — Carregar a base intermediária em um banco vazio, preservando seus identificadores e associações; reconciliar as divergências em relação ao legado original.
 - RF09 — Exibir painel, listagens, formulários e detalhes com dados persistidos.
 
 ### 2.2 Requisitos não funcionais
@@ -66,7 +68,7 @@ O diagrama de referência apresenta Cliente, Pedido, ItemPedido, Mina e Produto,
 | `ItemPedido` | Representar um produto vendido, sua origem, quantidade e preço histórico | id, pedido, mina, produto, pesoPedido, unidadePedido, precoAtual, unidadeMedidaAtual, pesagemUnidadePrecoAtual |
 | `Usuario` | Representar conta de acesso ao sistema | id, username, senha (hash), perfil, ativo |
 
-As cinco classes de negócio possuem também `codigoLegado`. Enums: `Segmento`, `Porte`, `StatusOperacional`, `MetodoLavra`, `Status`, `UnidadeMedida` e `Perfil`.
+As cinco classes de negócio possuem também `codigoLegado`, referente aos códigos da planilha intermediária (não necessariamente aos IDs originais). Enums: `Segmento`, `Porte`, `StatusOperacional`, `MetodoLavra`, `Status`, `UnidadeMedida` e `Perfil`.
 
 ### 3.3 Relacionamentos implementados
 
@@ -145,21 +147,62 @@ A imagem original indica `idPedido` dentro de Cliente e uma composição entre I
 
 ## 4. Modelo relacional e estratégia de migração
 
-### 4.1 Modelo de origem disponibilizado
+### 4.1 Inventário e modelo do legado original
 
-| Aba | Identificador | Referências presentes na planilha |
+A planilha `31_mineracao (1).xlsx` contém nove abas de dados e três abas auxiliares. A contagem abaixo exclui a linha de cabeçalho.
+
+| Aba original | Registros | Identificador | Referências lógicas | Escopo atual |
+| --- | ---: | --- | --- | --- |
+| `minas` | 20 | `id_mina` | — | Incluída |
+| `clientes` | 100 | `id_cliente` | — | Incluída |
+| `logistica_vendas` | 1.163 | `id_logistica` | `id_mina`, `id_cliente` | Incluída; desdobrada em Pedido e ItemPedido |
+| `equipamentos` | 120 | `id_equipamento` | `id_mina` | Fora do escopo |
+| `producao_mensal` | 480 | `id_producao` | `id_mina` | Fora do escopo |
+| `custos_operacionais` | 480 | `id_custo` | `id_mina` | Fora do escopo |
+| `seguranca_trabalho` | 480 | `id_seguranca` | `id_mina` | Fora do escopo |
+| `indicadores_ambientais` | 480 | `id_ambiental` | `id_mina` | Fora do escopo |
+| `metas_operacionais` | 480 | `id_meta` | `id_mina` | Fora do escopo |
+| `resumo_base` | 8 | — | — | Metadados |
+| `dicionario_dados` | 88 | — | — | Metadados |
+| `documentacao` | 7 | — | — | Metadados |
+
+O diagrama abaixo representa as referências lógicas identificadas na planilha, não constraints SQL comprovadas. As relações por mina e cliente são descritas na aba `documentacao`; equipamentos também contém `id_mina`.
+
+```mermaid
+erDiagram
+    MINAS ||--o{ LOGISTICA_VENDAS : id_mina
+    CLIENTES ||--o{ LOGISTICA_VENDAS : id_cliente
+    MINAS ||--o{ EQUIPAMENTOS : id_mina
+    MINAS ||--o{ PRODUCAO_MENSAL : id_mina
+    MINAS ||--o{ CUSTOS_OPERACIONAIS : id_mina
+    MINAS ||--o{ SEGURANCA_TRABALHO : id_mina
+    MINAS ||--o{ INDICADORES_AMBIENTAIS : id_mina
+    MINAS ||--o{ METAS_OPERACIONAIS : id_mina
+```
+
+### 4.2 Transformação do modelo original
+
+| Origem (legado original) | Destino (modelo evoluído) | Transformação |
 | --- | --- | --- |
-| Minas | id | — |
-| Cliente | id | idPedido |
-| Pedido | id | idCliente |
-| ItemPedido | ID | idPedido, idMina |
-| Produto | id | — |
+| `minas` | Mina | Preserva código, nome, mineral principal, cidade, estado, coordenadas e ano de início; normaliza situação operacional e método de lavra. País e capacidade diária não integram a entidade atual |
+| `clientes` | Cliente | Preserva código e estrutura de segmento, porte e estado; inclui nome sintético. Mercado e país não integram a entidade atual |
+| `logistica_vendas.id_logistica` | Pedido e ItemPedido | A planilha intermediária atribui códigos PD e ITPD; não há coluna específica para o identificador LOG no banco atual |
+| `logistica_vendas.id_cliente` | `Pedido.cliente` | FK na entidade Pedido; a associação existente na planilha intermediária diverge da original em parte dos registros, conforme a conferência abaixo |
+| `logistica_vendas.id_mina` | `ItemPedido.mina` | FK para a origem do minério |
+| `logistica_vendas.mineral` | Produto / `ItemPedido.produto` | Catálogo de sete minérios; associação na carga a partir do mineral principal da mina |
+| `toneladas_transportadas` | `ItemPedido.pesoPedido`, `unidadePedido` | Mantém a quantidade em toneladas |
+| `custo_frete`, `status_entrega` | `Pedido.frete`, `Pedido.status` | Mantém o frete e normaliza a situação |
+| `data_referencia` | `Pedido.dataPedido`, `dataEntrega` | A base intermediária fornece novas datas e horários; não constitui preservação comprovada da data de referência |
+| `modal`, `distancia_km`, `atraso_dias` | — | Campos logísticos não incorporados ao modelo comercial atual |
+| Sem correspondente direto na logística original | `Produto.preco`, preço histórico, total e Usuario | Dados e funcionalidades acrescentados na evolução; preços e datas completados são sintéticos, não valores históricos comprovados |
 
-A planilha é a evidência disponível do modelo de origem, não uma comprovação das restrições SQL do banco legado. O modelo evoluído está representado na seção 3.3 e nas entidades JPA. As tabelas ficam no schema `APP` do H2.
+A planilha intermediária contém as abas `Minas`, `Cliente`, `Pedido`, `ItemPedido` e `Produto`. Nela, `Cliente.idPedido` é redundante em relação a `Pedido.idCliente` e não foi usado como FK da entidade Cliente. A ausência de `idProduto` em ItemPedido foi suprida na carga. O modelo evoluído está representado na seção 3.3 e nas entidades JPA; as tabelas ficam no schema `APP` do H2.
+
+**Conferência entre as duas planilhas:** os 1.163 registros logísticos foram relacionados aos pares Pedido/ItemPedido pela ordem das linhas, confirmada pela combinação única de mina, peso, frete e situação. Esses quatro campos coincidem em todos os registros. O mineral original também coincide com o mineral principal da mina em todos os itens. Entretanto, apenas 10 dos 1.163 códigos de cliente coincidem; 1.153 divergem. Por exemplo, `LOG000001` referencia `CLI0066`, enquanto `PD0001` referencia `CLI0058`. As referências são válidas em ambas as bases, mas isso não garante a preservação do comprador original. A carga existente importa a planilha intermediária, não corrige essa divergência e não deve ser apresentada como migração fiel de todas as associações. Recomenda-se reconciliar os clientes e preservar o identificador LOG antes da validação definitiva da migração.
 
 As PKs são UUID; os códigos legados são únicos e opcionais para novos registros. Os relacionamentos usam chaves estrangeiras, evitando repetir os dados cadastrais. A coluna `SEGUIMENTO` foi preservada em Cliente por compatibilidade de nomenclatura, enquanto o atributo Java usa `segmento`. As exceções ao princípio de evitar redundâncias são intencionais: preço histórico no item e total derivado persistido no pedido. A lista de índices personalizados não foi demonstrada no código; PKs e restrições de unicidade constituem a base das restrições atuais. Índices adicionais devem ser avaliados com consultas e planos de execução.
 
-### 4.2 Carga inicial
+### 4.3 Carga inicial
 
 A classe `CargaInicialDados` implementa `CommandLineRunner` e importa os JSONs em `src/main/resources/carga/`. A carga é ativada por `mineracao.carga.enabled=true` e executada em uma única transação de negócios, apenas quando as cinco tabelas estão vazias. Não sobrescreve nem completa uma base parcialmente preenchida. As contas de demonstração são criadas separadamente por `CargaInicialUsuarios`.
 
@@ -172,7 +215,7 @@ A classe `CargaInicialDados` implementa `CommandLineRunner` e importa os JSONs e
 | 5 | ITEM_PEDIDO | 1.163 | PEDIDO, MINA, PRODUTO |
 | | **Total de negócio** | **2.453** | |
 
-As referências são resolvidas pelos códigos da planilha e convertidas para as entidades com UUID. A ausência de `idProduto` é tratada associando o produto ao mineral principal da mina (hipótese de migração a validar). Status históricos são normalizados para `ENTREGUE`, `ENVIADO` e `EM_ATRASO`; são importados diretamente porque representam operações já ocorridas. Novos pedidos continuam sujeitos às regras de criação e transição. O preço histórico não é substituído pelo preço de catálogo. Consulte [README-CARGA.md](README-CARGA.md) para detalhes, decisões e verificação de valores.
+As referências são resolvidas pelos códigos da planilha intermediária e convertidas para as entidades com UUID. A ausência de `idProduto` é tratada associando o produto ao mineral principal da mina (hipótese de migração a validar). Status históricos são normalizados para `ENTREGUE`, `ENVIADO` e `EM_ATRASO`; são importados diretamente porque representam operações já ocorridas. Novos pedidos continuam sujeitos às regras de criação e transição. O preço histórico sintético da base intermediária não é substituído pelo preço de catálogo. Os totais dessa base não incluem frete e são recalculados pela regra do sistema. A carga não importa diretamente as nove abas originais. Consulte [README-CARGA.md](README-CARGA.md) para detalhes, decisões e verificação de valores.
 
 ## 5. Arquitetura e tecnologias
 
@@ -227,7 +270,7 @@ mineracao/
     │   │   └── service/            # Validações e regras de negócio
     │   └── resources/
     │       ├── application*.properties
-    │       ├── carga/              # Dados de origem em JSON
+    │       ├── carga/              # Dados da base intermediária em JSON
     │       ├── static/             # CSS e recursos estáticos
     │       └── templates/          # Páginas Thymeleaf
     └── test/                       # Testes automatizados
@@ -303,51 +346,21 @@ As permissões são implementadas em `SecurityConfig`, não apenas nos elementos
 
 As APIs de negócio possuem GET, POST, PUT e DELETE, incluindo operações por UUID. O acesso exige autenticação, e alterações exigem perfil autorizado e CSRF. As páginas usam formulários Thymeleaf vinculados a controllers MVC e objetos de formulário. O painel consulta contagens do banco; o fluxo de pedidos exibe itens, valores e opções de status permitidas.
 
-## 9. Instalação e execução
+## 9. Matriz de rastreabilidade
 
-### Pré-requisitos
-
-- JDK 21 (verificar com `java -version`).
-- Acesso à internet na primeira execução para o Maven Wrapper/dependências e CDN do Bootstrap.
-- IntelliJ IDEA ou terminal na pasta contendo `pom.xml`. Não é necessário instalar um servidor H2 separado.
-
-### Windows (PowerShell)
-
-Para preservar eventual banco existente, recomenda-se utilizar os perfis `demo,carga`, que criam um banco independente:
-
-```powershell
-java -version
-.\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=demo,carga"
-```
-
-No Linux/macOS:
-
-```bash
-chmod +x mvnw
-./mvnw spring-boot:run -Dspring-boot.run.profiles=demo,carga
-```
-
-No IntelliJ, abra `pom.xml` como projeto Maven, configure Project SDK 21, sincronize o Maven e execute `MineracaoApplication.java`. Para usar a base isolada, configure os perfis ativos `demo,carga` na configuração de execução, ou a variável de ambiente `SPRING_PROFILES_ACTIVE=demo,carga`.
-
-Acesse **<http://localhost:8080>**, autentique-se com uma conta local de demonstração e consulte o painel. O perfil padrão `demo` usa `database/mineracao.mv.db`; `demo,carga` usa `database/mineracao-carga.mv.db`. O Hibernate está configurado com `ddl-auto=update`. Faça backup de qualquer banco existente, especialmente antes de mudanças de schema ou enums; não apague a base original. O ZIP não contém o arquivo de banco antigo.
-
-Para desabilitar a carga de negócio, configure `mineracao.carga.enabled=false`. Para encerrar a execução via terminal, pressione Ctrl+C. A persistência em arquivo permite manter os dados entre reinicializações.
-
-## 10. Matriz de rastreabilidade
-
-Os requisitos originais abaixo são identificados pelas informações presentes na planilha e pelos requisitos mínimos do enunciado; não representam uma especificação funcional legada completa. Os identificadores RF/RNF organizam a documentação desta versão.
+Os requisitos de origem abaixo são identificados pelas informações presentes na planilha legada original, pelas necessidades da base intermediária e pelos requisitos mínimos do enunciado; não representam uma especificação funcional legada completa. Os identificadores RF/RNF organizam a documentação desta versão.
 
 | Original / referência | Problema ou lacuna | Revisado / novo | Justificativa | Implementação | Teste / evidência |
 | --- | --- | --- | --- | --- | --- |
-| Cadastros e relacionamentos da planilha | Redundância e ausência de vínculo explícito com produto | RF01, RF02, RNF02 | Integridade referencial | Entidades, repositories e services | `CargaInicialDadosIntegrationTests`; verificador Python |
-| Valores do produto e do item | Alteração de catálogo pode afetar histórico se não houver snapshot | RF04, RNF06 | Preservação financeira | `ItemPedidoService`, `CalculoPedidoService` | `FluxoPedidoIntegrationTests` |
-| Peso, preço, total e frete | Unidades diferentes e divergência de total | RF03 | Consistência dos cálculos | `CalculoPedidoService` | `FluxoPedidoIntegrationTests`; verificador Python |
+| Cadastros de minas e clientes e registros de logística | Necessidade de separar pedido, item e catálogo | RF01, RF02, RNF02 | Integridade referencial | Entidades, repositories e services | `CargaInicialDadosIntegrationTests`; verificador Python |
+| Logística sem preço unitário de venda | Alteração de catálogo pode afetar histórico se não houver snapshot | RF04, RNF06 | Preservação financeira | `ItemPedidoService`, `CalculoPedidoService` | `FluxoPedidoIntegrationTests` |
+| Toneladas e custo de frete | Necessidade de preço de venda, conversão de unidade e cálculo de total | RF03 | Consistência dos cálculos | `CalculoPedidoService` | `FluxoPedidoIntegrationTests`; verificador Python |
 | Situação do pedido | Risco de transição inválida | RF05 | Preservação do ciclo de venda | `RegraStatusPedido`, `PedidoService` | `RegraStatusPedidoTest`, `RegrasPedidoIntegrationTests` |
 | Enunciado: segurança | Planilha não possui controle de acesso | RF06, RF07, RNF01 | Menor privilégio | `SecurityConfig`, `UsuarioService` | `SegurancaWebIntegrationTests`, `ContasDemonstracaoIntegrationTests` |
-| Enunciado: migração | Reproduzir a base no novo banco | RF08, RNF05 | Rastreabilidade e reexecução | `CargaInicialDados`, JSONs | Verificador Python; `CargaInicialDadosIntegrationTests` |
+| Enunciado: migração | Carregar o recorte comercial evoluído e reconciliar vínculos originais | RF08, RNF05 | Rastreabilidade e reexecução | `CargaInicialDados`, JSONs | Verificador Python; `CargaInicialDadosIntegrationTests`; reconciliação de clientes pendente |
 | Enunciado: CRUD e integração web | Necessidade de interação e persistência | RF01, RF09, RNF04 | Uso prático do sistema | Controllers MVC/REST, templates | `FluxoWebIntegrationTests` |
 
-## 11. Testes e evidências
+## 10. Testes e evidências
 
 ### Executar testes Java
 
@@ -383,6 +396,8 @@ Status: {'entregue': 706, 'em trânsito': 226, 'atrasado': 231}
 PD0001: subtotal = 2027515.0000 ; total com frete = 2851470.0600
 ```
 
+**Conferência do legado original:** IDs de minas, clientes e logística são únicos e as referências da logística são válidas na planilha original. A comparação com a planilha intermediária confirmou mina, quantidade, frete e situação em todos os 1.163 registros, mas identificou 1.153 associações de cliente divergentes (seção 4.2). O verificador de carga acima não testa fidelidade ao legado original.
+
 **Limitação da validação:** a compilação e os testes Java não foram confirmados neste ambiente (Maven não instalado e download do Wrapper indisponível na revisão anterior). O resultado acima comprova a conferência dos arquivos de carga, mas não a persistência em execução. A validação do sistema e a coleta dos relatórios Java ainda devem ser realizadas localmente.
 
 ### Roteiro para demonstração e evidências da entrega
@@ -400,36 +415,12 @@ PD0001: subtotal = 2027515.0000 ; total com frete = 2851470.0600
 
 Registrar capturas de tela, resultados reais dos testes, comparação antes/depois e histórico Git na versão entregue. Não foram produzidas capturas de uma execução web nesta revisão.
 
-## 12. Entregas do projeto integrador
+## 11. Limitações e melhorias futuras
 
-| Entrega | Fases / prazo do enunciado | Artefatos e evidências desta versão |
-| --- | --- | --- |
-| 1ª | 1–4 — 23/10/2026 | Diagnóstico da planilha, requisitos, decisões de modelagem, UML de referência e modelo evoluído neste README. DDL legado e UML final revisado ainda precisam ser anexados, se disponíveis. |
-| 2ª | 5–8 — 06/11/2026 | Spring Boot, JPA, repositories, services, controllers, regras e carga inicial no código. Compilação e persistência precisam ser demonstradas. |
-| 3ª | 9–10 — 13/11/2026 | Spring Security, três perfis, login/logout, páginas Bootstrap e Thymeleaf. Validação de interface e permissões em execução pendente. |
-| 4ª | 11–13 — 20/11/2026 | Integração, testes presentes no projeto, documentação e roteiro de execução. Resultados Java, capturas e histórico do repositório devem ser comprovados. |
-
-Este README consolida a documentação técnica e instruções de execução. Não substitui o histórico individual de commits, os modelos originais não disponibilizados, as evidências de funcionamento ou a defesa técnica exigida pelo professor. As datas são os prazos descritos no enunciado, não datas de conclusão comprovada.
-
-## 13. Limitações e melhorias futuras
-
-- Validar a associação de Produto aos itens históricos inferida pelo mineral da mina, e revisar o UML de classes com base nas entidades atuais.
+- Reconciliar os 1.153 vínculos de clientes divergentes, registrar `id_logistica` de origem e validar a semântica das datas e dos preços sintéticos. A associação de Produto inferida pelo mineral principal coincide com o mineral do legado nos 1.163 registros; revisar também o UML de classes com base nas entidades atuais.
+- Avaliar a necessidade de incorporar os campos e as seis abas operacionais fora do escopo comercial; manter a planilha original preservada para futuras extensões.
 - Criar migrações versionadas (por exemplo, Flyway) para evoluir bases existentes com controle de schema; atualmente usa-se Hibernate `ddl-auto=update` e carga de banco vazio.
 - Reforçar restrições de nulidade onde o domínio exige, como a FK de Cliente em Pedido, e avaliar índices para pesquisas, paginação e volume maior de dados.
 - Revisar semântica de `dataEntrega` (previsão versus entrega efetiva); o service atual congela a data após confirmação. Avaliar separação entre previsão e data efetiva.
 - Executar a suíte Java e testes de navegador, adicionar cobertura de cenários de migração inválida/rollback, registrar resultados e validar acessibilidade e responsividade.
 - Restringir o perfil demo ao ambiente acadêmico; para implantação real, configurar credenciais externas, HTTPS, banco adequado e política de backups. O perfil demo já é limitado ao localhost.
-
-## 14. Controle de versão e referências
-
-O projeto deve ser mantido em repositório Git individual, com commits progressivos por funcionalidade. Para incluir esta documentação em um repositório existente, copie `README.md` para a raiz que contém `pom.xml` e `docs/uml-referencia.png` para `docs/`. Exemplo de commit (não executado nesta revisão):
-
-```bash
-git add README.md docs/uml-referencia.png
-git commit -m "docs: documenta arquitetura, requisitos e execução do projeto"
-git push
-```
-
-Referências utilizadas na elaboração: enunciado **Projeto Programação Web 2S2026** (seções 1–9), planilha de dados disponibilizada, diagrama UML fornecido e código-fonte da versão com carga inicial. Documentação complementar: [README-CARGA.md](README-CARGA.md) e [README-CORRECOES.md](README-CORRECOES.md). Em divergências sobre o conteúdo do ZIP atual, prevalecem o código e a configuração efetivamente distribuídos.
-
-A utilização de ferramentas de apoio deve observar as condições comunicadas pelo docente. O estudante é responsável por compreender, validar e defender os componentes entregues.
