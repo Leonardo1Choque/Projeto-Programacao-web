@@ -17,11 +17,12 @@ public class CalculoPedidoService {
 
     public CalculoPedidoService(ItemPedidoRepository itens) { this.itens = itens; }
 
-    // Convenciona GRAMA = 1 g; QUILO e QUILOGRAMA = 1.000 g.
+    // Convenciona GRAMA = 1 g; QUILO e QUILOGRAMA = 1.000 g; TONELADA = 1.000.000 g.
     private BigDecimal fatorGramas(UnidadeMedida unidade) {
         return switch (unidade) {
             case GRAMA -> BigDecimal.ONE;
             case QUILO, QUILOGRAMA -> BigDecimal.valueOf(1000);
+            case TONELADA -> BigDecimal.valueOf(1_000_000);
         };
     }
 

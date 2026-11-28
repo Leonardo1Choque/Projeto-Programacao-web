@@ -1,0 +1,802 @@
+[
+  {
+    "id": "CLI0001",
+    "idPedido": "PD0036",
+    "nome_razao_social": "Cliente01",
+    "estado": "PA",
+    "seguimento": "JOALHERIA",
+    "porte": "MEDIO"
+  },
+  {
+    "id": "CLI0002",
+    "idPedido": "PD0096",
+    "nome_razao_social": "Cliente02",
+    "estado": "RS",
+    "seguimento": "METALURGIA",
+    "porte": "GRANDE"
+  },
+  {
+    "id": "CLI0003",
+    "idPedido": "PD0003",
+    "nome_razao_social": "Cliente03",
+    "estado": "BA",
+    "seguimento": "FERTILIZANTES",
+    "porte": "GRANDE"
+  },
+  {
+    "id": "CLI0004",
+    "idPedido": "PD0064",
+    "nome_razao_social": "Cliente04",
+    "estado": "PA",
+    "seguimento": "SIDERÚRGICA",
+    "porte": "PEQUENO"
+  },
+  {
+    "id": "CLI0005",
+    "idPedido": "PD0041",
+    "nome_razao_social": "Cliente05",
+    "estado": "MG",
+    "seguimento": "JOALHERIA",
+    "porte": "GRANDE"
+  },
+  {
+    "id": "CLI0006",
+    "idPedido": "PD0078",
+    "nome_razao_social": "Cliente06",
+    "estado": "MG",
+    "seguimento": "METALURGIA",
+    "porte": "GRANDE"
+  },
+  {
+    "id": "CLI0007",
+    "idPedido": "PD0039",
+    "nome_razao_social": "Cliente07",
+    "estado": "GO",
+    "seguimento": "FERTILIZANTES",
+    "porte": "MEDIO"
+  },
+  {
+    "id": "CLI0008",
+    "idPedido": "PD0089",
+    "nome_razao_social": "Cliente08",
+    "estado": "PR",
+    "seguimento": "CIMENTO",
+    "porte": "GRANDE"
+  },
+  {
+    "id": "CLI0009",
+    "idPedido": "PD0004",
+    "nome_razao_social": "Cliente09",
+    "estado": "SC",
+    "seguimento": "METALURGIA",
+    "porte": "GRANDE"
+  },
+  {
+    "id": "CLI0010",
+    "idPedido": "PD0063",
+    "nome_razao_social": "Cliente10",
+    "estado": "RJ",
+    "seguimento": "TRADING",
+    "porte": "GRANDE"
+  },
+  {
+    "id": "CLI0011",
+    "idPedido": "PD0027",
+    "nome_razao_social": "Cliente11",
+    "estado": "BA",
+    "seguimento": "FERTILIZANTES",
+    "porte": "PEQUENO"
+  },
+  {
+    "id": "CLI0012",
+    "idPedido": "PD0069",
+    "nome_razao_social": "Cliente12",
+    "estado": "SC",
+    "seguimento": "FERTILIZANTES",
+    "porte": "PEQUENO"
+  },
+  {
+    "id": "CLI0013",
+    "idPedido": "PD0097",
+    "nome_razao_social": "Cliente13",
+    "estado": "SC",
+    "seguimento": "FERTILIZANTES",
+    "porte": "PEQUENO"
+  },
+  {
+    "id": "CLI0014",
+    "idPedido": "PD0046",
+    "nome_razao_social": "Cliente14",
+    "estado": "GO",
+    "seguimento": "CIMENTO",
+    "porte": "GRANDE"
+  },
+  {
+    "id": "CLI0015",
+    "idPedido": "PD0099",
+    "nome_razao_social": "Cliente15",
+    "estado": "PA",
+    "seguimento": "JOALHERIA",
+    "porte": "MEDIO"
+  },
+  {
+    "id": "CLI0016",
+    "idPedido": "PD0076",
+    "nome_razao_social": "Cliente16",
+    "estado": "PA",
+    "seguimento": "TRADING",
+    "porte": "GRANDE"
+  },
+  {
+    "id": "CLI0017",
+    "idPedido": "PD0057",
+    "nome_razao_social": "Cliente17",
+    "estado": "PA",
+    "seguimento": "CIMENTO",
+    "porte": "PEQUENO"
+  },
+  {
+    "id": "CLI0018",
+    "idPedido": "PD0049",
+    "nome_razao_social": "Cliente18",
+    "estado": "RS",
+    "seguimento": "FERTILIZANTES",
+    "porte": "GRANDE"
+  },
+  {
+    "id": "CLI0019",
+    "idPedido": "PD0033",
+    "nome_razao_social": "Cliente19",
+    "estado": "MG",
+    "seguimento": "QUÍMICA",
+    "porte": "GRANDE"
+  },
+  {
+    "id": "CLI0020",
+    "idPedido": "PD0056",
+    "nome_razao_social": "Cliente20",
+    "estado": "PA",
+    "seguimento": "CIMENTO",
+    "porte": "PEQUENO"
+  },
+  {
+    "id": "CLI0021",
+    "idPedido": "PD0019",
+    "nome_razao_social": "Cliente21",
+    "estado": "SP",
+    "seguimento": "QUÍMICA",
+    "porte": "MEDIO"
+  },
+  {
+    "id": "CLI0022",
+    "idPedido": "PD0070",
+    "nome_razao_social": "Cliente22",
+    "estado": "PA",
+    "seguimento": "FERTILIZANTES",
+    "porte": "PEQUENO"
+  },
+  {
+    "id": "CLI0023",
+    "idPedido": "PD0013",
+    "nome_razao_social": "Cliente23",
+    "estado": "SP",
+    "seguimento": "TRADING",
+    "porte": "PEQUENO"
+  },
+  {
+    "id": "CLI0024",
+    "idPedido": "PD0047",
+    "nome_razao_social": "Cliente24",
+    "estado": "RJ",
+    "seguimento": "METALURGIA",
+    "porte": "PEQUENO"
+  },
+  {
+    "id": "CLI0025",
+    "idPedido": "PD0083",
+    "nome_razao_social": "Cliente25",
+    "estado": "GO",
+    "seguimento": "CIMENTO",
+    "porte": "PEQUENO"
+  },
+  {
+    "id": "CLI0026",
+    "idPedido": "PD0035",
+    "nome_razao_social": "Cliente26",
+    "estado": "SC",
+    "seguimento": "TRADING",
+    "porte": "PEQUENO"
+  },
+  {
+    "id": "CLI0027",
+    "idPedido": "PD0010",
+    "nome_razao_social": "Cliente27",
+    "estado": "GO",
+    "seguimento": "JOALHERIA",
+    "porte": "PEQUENO"
+  },
+  {
+    "id": "CLI0028",
+    "idPedido": "PD0009",
+    "nome_razao_social": "Cliente28",
+    "estado": "SP",
+    "seguimento": "CIMENTO",
+    "porte": "GRANDE"
+  },
+  {
+    "id": "CLI0029",
+    "idPedido": "PD0067",
+    "nome_razao_social": "Cliente29",
+    "estado": "MG",
+    "seguimento": "SIDERÚRGICA",
+    "porte": "MEDIO"
+  },
+  {
+    "id": "CLI0030",
+    "idPedido": "PD0088",
+    "nome_razao_social": "Cliente30",
+    "estado": "SP",
+    "seguimento": "METALURGIA",
+    "porte": "GRANDE"
+  },
+  {
+    "id": "CLI0031",
+    "idPedido": "PD0048",
+    "nome_razao_social": "Cliente31",
+    "estado": "BA",
+    "seguimento": "TRADING",
+    "porte": "GRANDE"
+  },
+  {
+    "id": "CLI0032",
+    "idPedido": "PD0011",
+    "nome_razao_social": "Cliente32",
+    "estado": "BA",
+    "seguimento": "SIDERÚRGICA",
+    "porte": "PEQUENO"
+  },
+  {
+    "id": "CLI0033",
+    "idPedido": "PD0050",
+    "nome_razao_social": "Cliente33",
+    "estado": "BA",
+    "seguimento": "FERTILIZANTES",
+    "porte": "PEQUENO"
+  },
+  {
+    "id": "CLI0034",
+    "idPedido": "PD0012",
+    "nome_razao_social": "Cliente34",
+    "estado": "PR",
+    "seguimento": "SIDERÚRGICA",
+    "porte": "MEDIO"
+  },
+  {
+    "id": "CLI0035",
+    "idPedido": "PD0081",
+    "nome_razao_social": "Cliente35",
+    "estado": "PA",
+    "seguimento": "JOALHERIA",
+    "porte": "GRANDE"
+  },
+  {
+    "id": "CLI0036",
+    "idPedido": "PD0051",
+    "nome_razao_social": "Cliente36",
+    "estado": "GO",
+    "seguimento": "QUÍMICA",
+    "porte": "PEQUENO"
+  },
+  {
+    "id": "CLI0037",
+    "idPedido": "PD0023",
+    "nome_razao_social": "Cliente37",
+    "estado": "RS",
+    "seguimento": "SIDERÚRGICA",
+    "porte": "PEQUENO"
+  },
+  {
+    "id": "CLI0038",
+    "idPedido": "PD0006",
+    "nome_razao_social": "Cliente38",
+    "estado": "RS",
+    "seguimento": "JOALHERIA",
+    "porte": "MEDIO"
+  },
+  {
+    "id": "CLI0039",
+    "idPedido": "PD0020",
+    "nome_razao_social": "Cliente39",
+    "estado": "SC",
+    "seguimento": "CIMENTO",
+    "porte": "MEDIO"
+  },
+  {
+    "id": "CLI0040",
+    "idPedido": "PD0026",
+    "nome_razao_social": "Cliente40",
+    "estado": "ES",
+    "seguimento": "FERTILIZANTES",
+    "porte": "PEQUENO"
+  },
+  {
+    "id": "CLI0041",
+    "idPedido": "PD0055",
+    "nome_razao_social": "Cliente41",
+    "estado": "RS",
+    "seguimento": "FERTILIZANTES",
+    "porte": "GRANDE"
+  },
+  {
+    "id": "CLI0042",
+    "idPedido": "PD0040",
+    "nome_razao_social": "Cliente42",
+    "estado": "SC",
+    "seguimento": "FERTILIZANTES",
+    "porte": "MEDIO"
+  },
+  {
+    "id": "CLI0043",
+    "idPedido": "PD0068",
+    "nome_razao_social": "Cliente43",
+    "estado": "BA",
+    "seguimento": "SIDERÚRGICA",
+    "porte": "GRANDE"
+  },
+  {
+    "id": "CLI0044",
+    "idPedido": "PD0071",
+    "nome_razao_social": "Cliente44",
+    "estado": "GO",
+    "seguimento": "QUÍMICA",
+    "porte": "GRANDE"
+  },
+  {
+    "id": "CLI0045",
+    "idPedido": "PD0053",
+    "nome_razao_social": "Cliente45",
+    "estado": "MG",
+    "seguimento": "JOALHERIA",
+    "porte": "GRANDE"
+  },
+  {
+    "id": "CLI0046",
+    "idPedido": "PD0087",
+    "nome_razao_social": "Cliente46",
+    "estado": "RS",
+    "seguimento": "METALURGIA",
+    "porte": "GRANDE"
+  },
+  {
+    "id": "CLI0047",
+    "idPedido": "PD0092",
+    "nome_razao_social": "Cliente47",
+    "estado": "RS",
+    "seguimento": "CIMENTO",
+    "porte": "GRANDE"
+  },
+  {
+    "id": "CLI0048",
+    "idPedido": "PD0018",
+    "nome_razao_social": "Cliente48",
+    "estado": "SP",
+    "seguimento": "TRADING",
+    "porte": "MEDIO"
+  },
+  {
+    "id": "CLI0049",
+    "idPedido": "PD0030",
+    "nome_razao_social": "Cliente49",
+    "estado": "MG",
+    "seguimento": "JOALHERIA",
+    "porte": "MEDIO"
+  },
+  {
+    "id": "CLI0050",
+    "idPedido": "PD0093",
+    "nome_razao_social": "Cliente50",
+    "estado": "BA",
+    "seguimento": "QUÍMICA",
+    "porte": "MEDIO"
+  },
+  {
+    "id": "CLI0051",
+    "idPedido": "PD0094",
+    "nome_razao_social": "Cliente51",
+    "estado": "ES",
+    "seguimento": "CIMENTO",
+    "porte": "PEQUENO"
+  },
+  {
+    "id": "CLI0052",
+    "idPedido": "PD0043",
+    "nome_razao_social": "Cliente52",
+    "estado": "PA",
+    "seguimento": "METALURGIA",
+    "porte": "GRANDE"
+  },
+  {
+    "id": "CLI0053",
+    "idPedido": "PD0074",
+    "nome_razao_social": "Cliente53",
+    "estado": "PR",
+    "seguimento": "CIMENTO",
+    "porte": "MEDIO"
+  },
+  {
+    "id": "CLI0054",
+    "idPedido": "PD0073",
+    "nome_razao_social": "Cliente54",
+    "estado": "GO",
+    "seguimento": "QUÍMICA",
+    "porte": "PEQUENO"
+  },
+  {
+    "id": "CLI0055",
+    "idPedido": "PD0065",
+    "nome_razao_social": "Cliente55",
+    "estado": "ES",
+    "seguimento": "SIDERÚRGICA",
+    "porte": "PEQUENO"
+  },
+  {
+    "id": "CLI0056",
+    "idPedido": "PD0031",
+    "nome_razao_social": "Cliente56",
+    "estado": "PA",
+    "seguimento": "METALURGIA",
+    "porte": "GRANDE"
+  },
+  {
+    "id": "CLI0057",
+    "idPedido": "PD0059",
+    "nome_razao_social": "Cliente57",
+    "estado": "SP",
+    "seguimento": "FERTILIZANTES",
+    "porte": "PEQUENO"
+  },
+  {
+    "id": "CLI0058",
+    "idPedido": "PD0001",
+    "nome_razao_social": "Cliente58",
+    "estado": "BA",
+    "seguimento": "JOALHERIA",
+    "porte": "MEDIO"
+  },
+  {
+    "id": "CLI0059",
+    "idPedido": "PD0100",
+    "nome_razao_social": "Cliente59",
+    "estado": "PA",
+    "seguimento": "SIDERÚRGICA",
+    "porte": "MEDIO"
+  },
+  {
+    "id": "CLI0060",
+    "idPedido": "PD0058",
+    "nome_razao_social": "Cliente60",
+    "estado": "PA",
+    "seguimento": "SIDERÚRGICA",
+    "porte": "MEDIO"
+  },
+  {
+    "id": "CLI0061",
+    "idPedido": "PD0002",
+    "nome_razao_social": "Cliente61",
+    "estado": "GO",
+    "seguimento": "TRADING",
+    "porte": "MEDIO"
+  },
+  {
+    "id": "CLI0062",
+    "idPedido": "PD0082",
+    "nome_razao_social": "Cliente62",
+    "estado": "SP",
+    "seguimento": "FERTILIZANTES",
+    "porte": "GRANDE"
+  },
+  {
+    "id": "CLI0063",
+    "idPedido": "PD0015",
+    "nome_razao_social": "Cliente63",
+    "estado": "RS",
+    "seguimento": "JOALHERIA",
+    "porte": "PEQUENO"
+  },
+  {
+    "id": "CLI0064",
+    "idPedido": "PD0084",
+    "nome_razao_social": "Cliente64",
+    "estado": "BA",
+    "seguimento": "QUÍMICA",
+    "porte": "PEQUENO"
+  },
+  {
+    "id": "CLI0065",
+    "idPedido": "PD0061",
+    "nome_razao_social": "Cliente65",
+    "estado": "RJ",
+    "seguimento": "QUÍMICA",
+    "porte": "MEDIO"
+  },
+  {
+    "id": "CLI0066",
+    "idPedido": "PD0060",
+    "nome_razao_social": "Cliente66",
+    "estado": "PA",
+    "seguimento": "CIMENTO",
+    "porte": "PEQUENO"
+  },
+  {
+    "id": "CLI0067",
+    "idPedido": "PD0029",
+    "nome_razao_social": "Cliente67",
+    "estado": "RJ",
+    "seguimento": "FERTILIZANTES",
+    "porte": "GRANDE"
+  },
+  {
+    "id": "CLI0068",
+    "idPedido": "PD0077",
+    "nome_razao_social": "Cliente68",
+    "estado": "RJ",
+    "seguimento": "METALURGIA",
+    "porte": "PEQUENO"
+  },
+  {
+    "id": "CLI0069",
+    "idPedido": "PD0062",
+    "nome_razao_social": "Cliente69",
+    "estado": "MG",
+    "seguimento": "METALURGIA",
+    "porte": "GRANDE"
+  },
+  {
+    "id": "CLI0070",
+    "idPedido": "PD0024",
+    "nome_razao_social": "Cliente70",
+    "estado": "SP",
+    "seguimento": "CIMENTO",
+    "porte": "PEQUENO"
+  },
+  {
+    "id": "CLI0071",
+    "idPedido": "PD0091",
+    "nome_razao_social": "Cliente71",
+    "estado": "PR",
+    "seguimento": "CIMENTO",
+    "porte": "MEDIO"
+  },
+  {
+    "id": "CLI0072",
+    "idPedido": "PD0052",
+    "nome_razao_social": "Cliente72",
+    "estado": "RJ",
+    "seguimento": "QUÍMICA",
+    "porte": "MEDIO"
+  },
+  {
+    "id": "CLI0073",
+    "idPedido": "PD0072",
+    "nome_razao_social": "Cliente73",
+    "estado": "PR",
+    "seguimento": "METALURGIA",
+    "porte": "MEDIO"
+  },
+  {
+    "id": "CLI0074",
+    "idPedido": "PD0022",
+    "nome_razao_social": "Cliente74",
+    "estado": "MG",
+    "seguimento": "METALURGIA",
+    "porte": "MEDIO"
+  },
+  {
+    "id": "CLI0075",
+    "idPedido": "PD0021",
+    "nome_razao_social": "Cliente75",
+    "estado": "PA",
+    "seguimento": "CIMENTO",
+    "porte": "GRANDE"
+  },
+  {
+    "id": "CLI0076",
+    "idPedido": "PD0008",
+    "nome_razao_social": "Cliente76",
+    "estado": "MG",
+    "seguimento": "SIDERÚRGICA",
+    "porte": "GRANDE"
+  },
+  {
+    "id": "CLI0077",
+    "idPedido": "PD0079",
+    "nome_razao_social": "Cliente77",
+    "estado": "RS",
+    "seguimento": "SIDERÚRGICA",
+    "porte": "MEDIO"
+  },
+  {
+    "id": "CLI0078",
+    "idPedido": "PD0042",
+    "nome_razao_social": "Cliente78",
+    "estado": "PR",
+    "seguimento": "SIDERÚRGICA",
+    "porte": "PEQUENO"
+  },
+  {
+    "id": "CLI0079",
+    "idPedido": "PD0005",
+    "nome_razao_social": "Cliente79",
+    "estado": "ES",
+    "seguimento": "FERTILIZANTES",
+    "porte": "MEDIO"
+  },
+  {
+    "id": "CLI0080",
+    "idPedido": "PD0038",
+    "nome_razao_social": "Cliente80",
+    "estado": "RJ",
+    "seguimento": "QUÍMICA",
+    "porte": "GRANDE"
+  },
+  {
+    "id": "CLI0081",
+    "idPedido": "PD0032",
+    "nome_razao_social": "Cliente81",
+    "estado": "SC",
+    "seguimento": "JOALHERIA",
+    "porte": "GRANDE"
+  },
+  {
+    "id": "CLI0082",
+    "idPedido": "PD0095",
+    "nome_razao_social": "Cliente82",
+    "estado": "MG",
+    "seguimento": "CIMENTO",
+    "porte": "GRANDE"
+  },
+  {
+    "id": "CLI0083",
+    "idPedido": "PD0085",
+    "nome_razao_social": "Cliente83",
+    "estado": "RS",
+    "seguimento": "FERTILIZANTES",
+    "porte": "MEDIO"
+  },
+  {
+    "id": "CLI0084",
+    "idPedido": "PD0045",
+    "nome_razao_social": "Cliente84",
+    "estado": "BA",
+    "seguimento": "METALURGIA",
+    "porte": "MEDIO"
+  },
+  {
+    "id": "CLI0085",
+    "idPedido": "PD0066",
+    "nome_razao_social": "Cliente85",
+    "estado": "MG",
+    "seguimento": "TRADING",
+    "porte": "GRANDE"
+  },
+  {
+    "id": "CLI0086",
+    "idPedido": "PD0044",
+    "nome_razao_social": "Cliente86",
+    "estado": "SP",
+    "seguimento": "SIDERÚRGICA",
+    "porte": "MEDIO"
+  },
+  {
+    "id": "CLI0087",
+    "idPedido": "PD0016",
+    "nome_razao_social": "Cliente87",
+    "estado": "PA",
+    "seguimento": "FERTILIZANTES",
+    "porte": "MEDIO"
+  },
+  {
+    "id": "CLI0088",
+    "idPedido": "PD0075",
+    "nome_razao_social": "Cliente88",
+    "estado": "PA",
+    "seguimento": "JOALHERIA",
+    "porte": "GRANDE"
+  },
+  {
+    "id": "CLI0089",
+    "idPedido": "PD0037",
+    "nome_razao_social": "Cliente89",
+    "estado": "ES",
+    "seguimento": "QUÍMICA",
+    "porte": "GRANDE"
+  },
+  {
+    "id": "CLI0090",
+    "idPedido": "PD0090",
+    "nome_razao_social": "Cliente90",
+    "estado": "SP",
+    "seguimento": "QUÍMICA",
+    "porte": "MEDIO"
+  },
+  {
+    "id": "CLI0091",
+    "idPedido": "PD0017",
+    "nome_razao_social": "Cliente91",
+    "estado": "SC",
+    "seguimento": "CIMENTO",
+    "porte": "MEDIO"
+  },
+  {
+    "id": "CLI0092",
+    "idPedido": "PD0080",
+    "nome_razao_social": "Cliente92",
+    "estado": "GO",
+    "seguimento": "QUÍMICA",
+    "porte": "MEDIO"
+  },
+  {
+    "id": "CLI0093",
+    "idPedido": "PD0014",
+    "nome_razao_social": "Cliente93",
+    "estado": "SC",
+    "seguimento": "FERTILIZANTES",
+    "porte": "GRANDE"
+  },
+  {
+    "id": "CLI0094",
+    "idPedido": "PD0098",
+    "nome_razao_social": "Cliente94",
+    "estado": "SP",
+    "seguimento": "CIMENTO",
+    "porte": "PEQUENO"
+  },
+  {
+    "id": "CLI0095",
+    "idPedido": "PD0028",
+    "nome_razao_social": "Cliente95",
+    "estado": "GO",
+    "seguimento": "METALURGIA",
+    "porte": "GRANDE"
+  },
+  {
+    "id": "CLI0096",
+    "idPedido": "PD0025",
+    "nome_razao_social": "Cliente96",
+    "estado": "SP",
+    "seguimento": "CIMENTO",
+    "porte": "PEQUENO"
+  },
+  {
+    "id": "CLI0097",
+    "idPedido": "PD0086",
+    "nome_razao_social": "Cliente97",
+    "estado": "ES",
+    "seguimento": "METALURGIA",
+    "porte": "GRANDE"
+  },
+  {
+    "id": "CLI0098",
+    "idPedido": "PD0034",
+    "nome_razao_social": "Cliente98",
+    "estado": "RJ",
+    "seguimento": "TRADING",
+    "porte": "MEDIO"
+  },
+  {
+    "id": "CLI0099",
+    "idPedido": "PD0054",
+    "nome_razao_social": "Cliente99",
+    "estado": "GO",
+    "seguimento": "QUÍMICA",
+    "porte": "PEQUENO"
+  },
+  {
+    "id": "CLI0100",
+    "idPedido": "PD0007",
+    "nome_razao_social": "Cliente100",
+    "estado": "PA",
+    "seguimento": "JOALHERIA",
+    "porte": "MEDIO"
+  }
+]

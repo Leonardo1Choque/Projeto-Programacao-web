@@ -15,6 +15,13 @@ public class Pedido {
     @Column(name = "ID")
     private UUID id;
 
+    // Identificador original da planilha, mantido para rastreabilidade da migração.
+    @Column(name = "CODIGO_LEGADO", unique = true, updatable = false, length = 32)
+    private String codigoLegado;
+
+    public String getCodigoLegado() { return codigoLegado; }
+    public void setCodigoLegado(String codigoLegado) { this.codigoLegado = codigoLegado; }
+
     @Column(name = "DATA_PEDIDO")
     private LocalDateTime dataPedido;
 

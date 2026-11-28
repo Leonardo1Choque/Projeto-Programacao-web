@@ -1,0 +1,51 @@
+[
+  {
+    "id": "PDT01",
+    "nome": "bauxita",
+    "preco": 0.035,
+    "unidadeMedida": "GRAMA",
+    "pesagemUnidadePreco": 100.0
+  },
+  {
+    "id": "PDT02",
+    "nome": "calcario",
+    "preco": 0.012,
+    "unidadeMedida": "GRAMA",
+    "pesagemUnidadePreco": 100.0
+  },
+  {
+    "id": "PDT03",
+    "nome": "cobre",
+    "preco": 5.2,
+    "unidadeMedida": "GRAMA",
+    "pesagemUnidadePreco": 100.0
+  },
+  {
+    "id": "PDT04",
+    "nome": "fosfato",
+    "preco": 0.085,
+    "unidadeMedida": "GRAMA",
+    "pesagemUnidadePreco": 100.0
+  },
+  {
+    "id": "PDT05",
+    "nome": "manganes",
+    "preco": 0.18,
+    "unidadeMedida": "GRAMA",
+    "pesagemUnidadePreco": 100.0
+  },
+  {
+    "id": "PDT06",
+    "nome": "minerio de ferro",
+    "preco": 0.065,
+    "unidadeMedida": "GRAMA",
+    "pesagemUnidadePreco": 100.0
+  },
+  {
+    "id": "PDT07",
+    "nome": "ouro",
+    "preco": 45000,
+    "unidadeMedida": "GRAMA",
+    "pesagemUnidadePreco": 100.0
+  }
+]
