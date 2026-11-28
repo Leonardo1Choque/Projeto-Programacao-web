@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head><meta charset="UTF-8"><title>Menu</title></head>
+<body>
+<nav th:fragment="menu" class="navbar navbar-expand-lg navbar-dark main-nav" aria-label="Menu principal">
+<div class="container">
+<a class="navbar-brand fw-bold" th:href="@{/}">⛏ Mineração</a>
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menu"><span class="navbar-toggler-icon"></span></button>
+<div class="collapse navbar-collapse" id="menuPrincipal">
+<ul class="navbar-nav me-auto mb-2 mb-lg-0">
+<li class="nav-item"><a class="nav-link" th:href="@{/}">Início</a></li>
+<li class="nav-item"><a class="nav-link" th:href="@{/clientes}">Clientes</a></li>
+<li class="nav-item"><a class="nav-link" th:href="@{/minas}">Minas</a></li>
+<li class="nav-item"><a class="nav-link" th:href="@{/produtos}">Produtos</a></li>
+<li class="nav-item"><a class="nav-link" th:href="@{/pedidos}">Pedidos</a></li>
+<li class="nav-item" sec:authorize="hasRole('ADMIN')"><a class="nav-link" th:href="@{/usuarios}">Usuários</a></li>
+</ul>
+<div class="d-flex align-items-center gap-3 flex-wrap text-white">
+<span class="small" sec:authorize="isAuthenticated()">Olá, <strong sec:authentication="name">usuário</strong>
+<span class="badge bg-light text-dark ms-1" sec:authorize="hasRole('ADMIN')">ADMIN</span>
+<span class="badge bg-light text-dark ms-1" sec:authorize="hasRole('OPERADOR')">OPERADOR</span>
+<span class="badge bg-light text-dark ms-1" sec:authorize="hasRole('CONSULTA')">CONSULTA</span></span>
+<form th:action="@{/logout}" method="post" class="m-0"><button class="btn btn-outline-light btn-sm" type="submit">Sair</button></form>
+</div>
+</div>
+</div>
+</nav>
+</body></html>

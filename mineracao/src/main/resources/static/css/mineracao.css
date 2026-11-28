@@ -1,0 +1,30 @@
+:root { --mine-bg:#f3f6fa; --mine-text:#203245; --mine-deep:#10324b; --mine-brand:#136e76; --mine-accent:#0f636f; }
+body { background:var(--mine-bg); color:var(--mine-text); font-family:system-ui,Segoe UI,Arial,sans-serif; }
+.main-nav { background:linear-gradient(100deg,#10324b,#155a68); box-shadow:0 4px 18px rgba(14,42,62,.13); }
+.main-nav .nav-link { color:#e1eaee; }
+.main-nav .nav-link:hover { color:white; }
+.surface, .stat-card { background:#fff; border:1px solid #dfe7ed; border-radius:16px; box-shadow:0 5px 20px rgba(24,49,66,.035); }
+.surface { padding:clamp(18px,3vw,30px); }
+.stat-card { padding:23px 25px; display:flex; flex-direction:column; gap:10px; min-height:126px; }
+.stat-card span { color:#607485; font-weight:600; font-size:.9rem; }
+.stat-card strong { font-size:2.1rem; line-height:1; color:var(--mine-deep); }
+.stat-card:hover { border-color:#9ab9c3; }
+.eyebrow { font-size:.78rem; font-weight:750; text-transform:uppercase; letter-spacing:.11em; color:var(--mine-accent); margin-bottom:.35rem; }
+.page-heading { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:18px; margin-bottom:24px; }
+.page-heading h1 { font-size:clamp(1.65rem,3vw,2.2rem); font-weight:760; margin-bottom:5px; }
+.page-heading p:last-child { margin-bottom:0; }
+.form-surface { max-width:920px; }
+.form-label { font-weight:620; font-size:.9rem; }
+.form-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:26px; }
+.invalid-message { color:#b22e38; font-size:.83rem; margin-top:4px; }
+.invalid-message:empty { display:none; }
+.table { --bs-table-bg:transparent; }
+.table thead th { font-size:.82rem; color:#607280; text-transform:uppercase; letter-spacing:.02em; }
+.action-cell { white-space:nowrap; }
+.action-cell .btn { margin:2px; }
+.btn-primary { --bs-btn-bg:var(--mine-accent); --bs-btn-border-color:var(--mine-accent); --bs-btn-hover-bg:#0b4f5b; --bs-btn-hover-border-color:#0b4f5b; }
+.btn-outline-primary { --bs-btn-color:var(--mine-accent); --bs-btn-border-color:var(--mine-accent); --bs-btn-hover-bg:var(--mine-accent); --bs-btn-hover-border-color:var(--mine-accent); }
+.login-body { background:radial-gradient(circle at 25% 10%,#d8f2ef,transparent 42%),linear-gradient(140deg,#edf5f9,#f6f9fb); }
+.auth-card { max-width:455px; border:1px solid #dce6e8; border-radius:20px; }
+.brand-icon { display:inline-flex; align-items:center; justify-content:center; width:55px; height:55px; border-radius:16px; background:#d9f0ee; color:#0a5963; font-size:26px; }
+@media(max-width:600px){ .surface { padding:17px; }.action-cell { white-space:normal; } }
